@@ -16,7 +16,7 @@ class _MyWidgetState extends State<MyWidget> {
   int number2 = 0;
   int correct = 0 ;
    int incorrect = 0;
-   int rounds = 10;
+   int rounds = 0;
    final int totalRounds = 10;
    bool gameOver = false;
 
@@ -92,9 +92,9 @@ class _MyWidgetState extends State<MyWidget> {
                           borderRadius: .circular(7)
                         ),
                       ),
-                      child: const Text(
-                        "Number 1",
-                        style: TextStyle(fontSize: 20),
+                      child: Text(
+                        "$number1",
+                        style: const TextStyle(fontSize: 20),
                       ),
                     ),
                   ),
@@ -118,8 +118,8 @@ class _MyWidgetState extends State<MyWidget> {
                         ),
                       ),
 
-                      child: const Text(
-                        "NUMBER 2",
+                      child: Text(
+                        "$number2",
                         style: TextStyle(fontSize: 20),
                       ),
                     ),
@@ -174,19 +174,20 @@ class _MyWidgetState extends State<MyWidget> {
 
     const SizedBox(height: 20),
 
-    SizedBox(
-    width: double.infinity,
-    height: 50,
-    child: ElevatedButton(
-    onPressed: resetGame,
-    child: const Text(
-    "RESET",
-    style: TextStyle(fontSize: 18),
-    ),
-    ),
-    ),
 
-           ]
+
+           ],
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: ElevatedButton(
+                onPressed: resetGame,
+                child: const Text(
+                  "RESET",
+                  style: TextStyle(fontSize: 18),
+                ),
+              ),
+            ),
           ]
         ),
       ),
